@@ -800,7 +800,7 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* ================= utils ================= */
 var KEY = 'onsite_demo_v2';
 var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var FEE = 1, REP_OFF = .10, WIN = 15000, HOLD_MIN = 10, PTS_PER_TICKET = 50, PTS_REDEEM = 500, PTS_VALUE = 2, INSTANT_FEE = .02;
+var FEE = .5, REP_OFF = .10, WIN = 15000, HOLD_MIN = 10, PTS_PER_TICKET = 50, PTS_REDEEM = 500, PTS_VALUE = 2, INSTANT_FEE = .02;
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -1575,9 +1575,8 @@ var BOOSTS = [
   { id:'week', name:'Week Boost', price:29, days:7, reach:6000, perks:['Top of Discover and Explore for 7 days', 'Highlighted ring in Stories', 'Click and sales tracking'] },
   { id:'take', name:'Takeover', price:79, days:7, reach:12000, perks:['Pinned first in every feed', 'Stories ring plus first Explore result', 'Push to students near the venue'] }
 ];
-var PRO = 29, AD_WEEK = 49;
+var AD_WEEK = 49;
 var P = { eventId:null, pkg:'week', ad:{ venue:'', headline:'', body:'', area:'South Ken', weeks:1 } };
-function proBadge(){ return S.org.plan === 'pro' ? '<span class="pill live">Pro</span>' : '<span class="pill">Free plan</span>'; }
 
 function orgView(){
   var ups = upcoming(), tSold = sum(S.events, sold), gross = sum(S.events, revenue);
@@ -1590,20 +1589,19 @@ function orgView(){
       : a.status === 'done' && a.type === 'post' ? '<button class="btn ghost sm" data-act="posts" data-id="' + a.eventId + '">View drafts</button>' : '';
     return '<li class="' + a.status + '"><div><span class="st">' + ({ proposed:'Waiting for you', done:'Done', undone:'Undone', dismissed:'Dismissed', info:'Checked' })[a.status] + ' · ' + esc(fmtTime(a.at)) + '</span><b>' + esc(a.text) + '</b><span class="why2">' + esc(a.why) + '</span></div>' + btn + '</li>';
   }).join('');
-  return '<div class="shell page"><div class="page-head"><div><p class="eyebrow">Organiser overview · demo data</p><h1 class="h1">Your sales, on autopilot.</h1></div><div class="row">' + proBadge() + '<a class="btn" href="#org-events">+ New event</a></div></div>' +
+  return '<div class="shell page"><div class="page-head"><div><p class="eyebrow">Organiser overview · demo data</p><h1 class="h1">Your sales, on autopilot.</h1></div><div class="row"><a class="btn" href="#org-events">+ New event</a></div></div>' +
     (soonEvent() ? '<div class="panel tonightcard"><div><p class="eyebrow acc" style="margin-bottom:4px">Event day · ' + esc(dayLabel(soonEvent().date)) + '</p><div class="h3" style="font-size:26px">' + esc(soonEvent().title) + ', doors ' + esc(fmtTime(soonEvent().date)) + '</div><p class="small muted" style="margin:6px 0 0">Check-ins, the door staff link, guest list and messages on one screen.</p></div><a class="btn" href="#org-tonight" data-act="tnpick" data-id="' + soonEvent().id + '">Open event day</a></div>' : '') +
     (S.org.profile ? '' : '<div class="panel acc-b setupcard"><div><p class="eyebrow acc" style="margin-bottom:4px">New society or promoter?</p><div class="h3" style="font-size:26px">Set up and start selling in about 2 minutes.</div><p class="small muted" style="margin:6px 0 0">Three short steps: who you are, where the money goes, your first event.</p></div><button class="btn" data-act="setup">Set up my society</button></div>') +
     '<div class="stats" style="margin-bottom:24px"><div><small>Tickets sold</small><b>' + tSold.toLocaleString('en-GB') + '</b></div><div><small>Ticket revenue</small><b>' + money(Math.round(gross)) + '</b><em>You keep 100% during launch</em></div><div><small>Avg. fill</small><b>' + avgFill + '%</b></div><div><small>Boost reach</small><b>' + k(reach) + '</b><em>' + S.events.filter(isBoosted).length + ' active boosts</em></div></div>' +
     salesHTML() +
     '<div class="cols side">' +
       '<div class="panel acc-b"><div class="between" style="margin-bottom:6px"><div><p class="eyebrow acc" style="margin-bottom:4px">Onsite agent</p><div class="h3">What should change today?</div></div>' +
-        '<div class="row"><div class="seg" role="group" aria-label="Agent mode"><button data-act="mode" data-v="ask" class="' + (S.org.mode === 'ask' ? 'on' : '') + '">Ask me first</button><button data-act="mode" data-v="auto" class="' + (S.org.mode === 'auto' ? 'on' : '') + '">Act on its own' + (S.org.plan === 'pro' ? '' : ' · Pro') + '</button></div><button class="btn sm" data-act="runagent">Run agent</button></div></div>' +
+        '<div class="row"><div class="seg" role="group" aria-label="Agent mode"><button data-act="mode" data-v="ask" class="' + (S.org.mode === 'ask' ? 'on' : '') + '">Ask me first</button><button data-act="mode" data-v="auto" class="' + (S.org.mode === 'auto' ? 'on' : '') + '">Act on its own</button></div><button class="btn sm" data-act="runagent">Run agent</button></div></div>' +
         (log ? '<ul class="log" style="margin-top:12px">' + log + '</ul>' : '<p class="small muted" style="margin:12px 0 0">The agent checks pricing, promotion and reps across your events, then suggests what to change. Press “Run agent”.</p>') +
       '</div>' +
       '<aside class="stack" style="align-content:start">' +
         (S.org.profile ? '<div class="panel"><p class="eyebrow">Your organisation</p><div class="h3">' + esc(S.org.profile.name) + '</div><p class="small muted" style="margin:6px 0 0">' + esc(S.org.profile.kind) + ' · payouts to ' + (S.org.profile.pay === 'bank' ? 'your bank account' : 'your Union account') + ', the day after each event. Set up in ' + suTime(S.org.profile.ms) + '.</p></div>' : '') +
-        (S.org.plan === 'pro' ? '<div class="panel"><p class="eyebrow">Your plan</p><div class="h3">Onsite Pro</div><p class="small muted" style="margin:6px 0 0">Autopilot, reps and forecasts are on. ' + money(PRO) + '/month.</p></div>'
-          : '<div class="panel"><p class="eyebrow">Your plan</p><div class="h3">Free</div><p class="small muted">Listing, door scanning and verified resale are free. Pro adds autopilot, rep tools and full forecasts.</p><button class="btn block" data-act="upgrade">Try Pro · ' + money(PRO) + '/month</button></div>') +
+        '<div class="panel"><p class="eyebrow">Your plan</p><div class="h3">Everything included</div><p class="small muted" style="margin:6px 0 0">No subscription. Autopilot, rep tools, forecasts, door scanning and verified resale are all free. Students pay a ' + money(FEE) + ' booking fee per ticket.</p></div>' +
         '<div class="panel"><p class="eyebrow">Promote</p><p class="small muted" style="margin:0 0 12px">Boosted events in this demo have reached ' + k(reach) + ' students and sold ' + sum(S.events.filter(isBoosted), function(e){ return e.boost.sales; }) + ' tickets.</p><a class="btn ghost block" href="#org-promote">Boost an event</a></div>' +
       '</aside>' +
     '</div>' +
@@ -1682,7 +1680,7 @@ function orgRepsView(){
   var reps = S.reps.slice().sort(function(a, b){ return b.sales - a.sales; }), top = reps[0] ? reps[0].sales : 1;
   var hosts = {}; S.events.forEach(function(e){ hosts[e.host] = hosts[e.host] || { n:0, rev:0, next:null }; hosts[e.host].n += sold(e); hosts[e.host].rev += revenue(e); if (!isPast(e) && (!hosts[e.host].next || new Date(e.date) < new Date(hosts[e.host].next))) hosts[e.host].next = e.date; });
   return '<div class="shell page"><div class="page-head"><div><p class="eyebrow">Organiser</p><h1 class="h1">Reps & payouts</h1></div></div><div class="cols half">' +
-    '<div class="panel"><div class="panel-h"><span class="h3">Rep leaderboard</span>' + (S.org.plan === 'pro' ? '' : '<span class="pill">Pro</span>') + '</div><ol class="rows" style="padding:0">' + reps.map(function(r, i){ return '<li><span class="row" style="gap:12px;flex:1"><span class="faint" style="font:italic 18px var(--serif);width:18px">' + (i + 1) + '</span><span style="flex:1"><span>' + esc(r.name) + ' <span class="tiny muted">' + esc(r.code) + '</span>' + (r.nudged ? ' <span class="tiny acc">nudged</span>' : '') + '</span><span class="bar" style="display:block;margin-top:6px"><i style="width:' + (r.sales / top * 100) + '%"></i></span></span></span><b>' + r.sales + '</b></li>'; }).join('') + '</ol>' +
+    '<div class="panel"><div class="panel-h"><span class="h3">Rep leaderboard</span>' + '' + '</div><ol class="rows" style="padding:0">' + reps.map(function(r, i){ return '<li><span class="row" style="gap:12px;flex:1"><span class="faint" style="font:italic 18px var(--serif);width:18px">' + (i + 1) + '</span><span style="flex:1"><span>' + esc(r.name) + ' <span class="tiny muted">' + esc(r.code) + '</span>' + (r.nudged ? ' <span class="tiny acc">nudged</span>' : '') + '</span><span class="bar" style="display:block;margin-top:6px"><i style="width:' + (r.sales / top * 100) + '%"></i></span></span></span><b>' + r.sales + '</b></li>'; }).join('') + '</ol>' +
       '<form class="inline-form" data-form="rep-add" style="margin-top:16px"><input name="name" placeholder="New rep’s name" aria-label="New rep name" maxlength="30"><button class="btn sm" type="submit">Add rep</button></form><p class="tiny muted" style="margin:8px 0 0">Each rep gets a personal code. Buyers get 10% off, and you see every sale.</p></div>' +
     payPanel() +
   '</div></div>';
@@ -1810,14 +1808,13 @@ function expressPay(){
 
 /* ================= info pages ================= */
 function pricingView(){
-  return '<div class="shell page"><div class="page-head"><div><p class="eyebrow">Pricing</p><h1 class="h1">Simple, and fair to students.</h1><p class="lede">Students pay one flat fee. Organisers list for free and keep the full ticket price during launch. Onsite earns from fees, boosts, venue ads and Pro.</p></div></div>' +
+  return '<div class="shell page"><div class="page-head"><div><p class="eyebrow">Pricing</p><h1 class="h1">Simple, and fair to students.</h1><p class="lede">Students pay one flat fee. Organisers list for free and keep the full ticket price during launch. No subscriptions. Onsite earns from the booking fee, boosts and venue ads.</p></div></div>' +
     '<p class="eyebrow">For students</p><div class="grid two" style="margin-bottom:36px">' +
       '<div class="plan"><span class="h4">Booking fee</span><span class="pp">' + money(FEE) + ' <small>per ticket</small></span><ul><li>Shown upfront, never hidden at checkout</li><li>Same fee on verified resale</li><li>Buying for friends? Send one link and each claims their own ticket</li><li>Earn ' + PTS_PER_TICKET + ' points on every ticket</li></ul></div>' +
       '<div class="plan"><span class="h4">Instant payout</span><span class="pp">' + Math.round(INSTANT_FEE * 100) + '% <small>optional</small></span><ul><li>Resale money is free, the day after the event</li><li>Want it now? Take it instantly for ' + Math.round(INSTANT_FEE * 100) + '%</li><li>Minimum fee ' + money(.5) + '</li></ul></div>' +
     '</div>' +
     '<p class="eyebrow">For organisers</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin-bottom:36px">' +
-      '<div class="plan"><span class="h4">Free</span><span class="pp">£0</span><ul><li>Set up in about 2 minutes</li><li>Unlimited events and tiers</li><li>Door scanner with live codes</li><li>Verified resale</li><li>Attendee list, guest list and messages</li><li>Sales chart for every event</li><li>Event-day screen: check-ins, door staff link, guest list</li><li>Cancel in one step: everyone is refunded and told</li><li>Promo codes, members prices and group deals</li><li>Keep 100% of ticket price at launch</li><li>Paid automatically the day after each event, nothing to request</li></ul><a class="btn ghost" href="#org-events">Create an event</a></div>' +
-      '<div class="plan hi"><span class="h4">Pro <span class="pill live" style="margin-left:6px">For promoters</span></span><span class="pp">' + money(PRO) + ' <small>/ month</small></span><ul><li>AI agent on autopilot</li><li>Rep codes, leaderboard and nudges</li><li>Full demand forecasts</li><li>Auto-written posts</li></ul><a class="btn" href="#org">See the agent</a></div>' +
+      '<div class="plan"><span class="h4">Free</span><span class="pp">£0</span><ul><li>Set up in about 2 minutes</li><li>Unlimited events and tiers</li><li>Door scanner with live codes</li><li>Verified resale</li><li>Attendee list, guest list and messages</li><li>Sales chart for every event</li><li>Event-day screen: check-ins, door staff link, guest list</li><li>Cancel in one step: everyone is refunded and told</li><li>Promo codes, members prices and group deals</li><li>Keep 100% of ticket price at launch</li><li>Paid automatically the day after each event, nothing to request</li><li>AI agent on autopilot, rep codes and leaderboard</li><li>Demand forecasts and auto-written posts</li></ul><a class="btn ghost" href="#org-events">Create an event</a></div>' +
       '<div class="plan"><span class="h4">Boosts and ads</span><span class="pp">from ' + money(9) + '</span><ul><li>Spotlight ' + money(9) + ' · 24 hours</li><li>Week Boost ' + money(29) + ' · 7 days</li><li>Takeover ' + money(79) + ' · 7 days</li><li>Venue ads ' + money(AD_WEEK) + ' a week</li></ul><a class="btn ghost" href="#org-promote">Promote</a></div>' +
     '</div>' +
     '<div class="panel flat"><p class="eyebrow">Later</p><p class="muted" style="margin:0">Once Onsite has enough users, we may add a small commission on ticket sales for commercial promoters. Society events stay commission-free.</p></div>' +
@@ -1828,7 +1825,6 @@ function aboutView(){
     ['Booking fees', sum(S.events, sold) * FEE + R.fees, money(FEE) + ' on every ticket and resale'],
     ['Boosts', R.boosts, 'Promoters pay to reach the top of the feed'],
     ['Venue ads', R.ads, 'Offers from venues in the student feed'],
-    ['Pro plans', R.pro, money(PRO) + '/month for the AI agent'],
     ['Instant payouts', R.instant, Math.round(INSTANT_FEE * 100) + '% for sellers who want money now']
   ];
   var J = [
@@ -2127,10 +2123,8 @@ document.addEventListener('click', function(evt){
     case 'sample': $('#scamMsg').value = SAMPLES[Number(el.getAttribute('data-i'))]; break;
     case 'posts': e = ev(id); lastPosts = postsFor(e); openModal(mHead('Posts for ' + e.title) + '<p class="muted small" style="margin-top:0">Written by the agent from live sales. Edit before posting.</p>' + lastPosts.map(function(p, j){ return '<div class="post-copy"><small>' + esc(p.k) + '</small><p>' + esc(p.t) + '</p><button class="btn ghost sm" data-act="copy" data-i="' + j + '">Copy</button></div>'; }).join('')); break;
     case 'copy': var txt = lastPosts[Number(el.getAttribute('data-i'))].t; try { navigator.clipboard.writeText(txt).then(function(){ el.textContent = 'Copied'; }, function(){ toast('Select the text to copy it'); }); } catch (x) { toast('Select the text to copy it'); } break;
-    case 'auto': if (S.org.plan !== 'pro'){ upgradeModal('Autopilot'); break; } e = ev(id); e.auto = e.auto === false; save(); rerender(); break;
-    case 'mode': if (v === 'auto' && S.org.plan !== 'pro'){ upgradeModal('Letting the agent act on its own'); break; } S.org.mode = v; save(); rerender(); break;
-    case 'upgrade': upgradeModal(); break;
-    case 'confirmpro': S.org.plan = 'pro'; S.rev.pro += PRO; save(); closeModal(true); rerender(); toast('You’re on Pro (demo). Autopilot unlocked.'); break;
+    case 'auto': e = ev(id); e.auto = e.auto === false; save(); rerender(); break;
+    case 'mode': S.org.mode = v; save(); rerender(); break;
     case 'runagent': var acts = runAgent(); rerender(); var nn = acts.filter(function(a){ return a.type !== 'info'; }).length; toast(!nn ? 'All on pace' : S.org.mode === 'auto' ? 'The agent made ' + plural(nn, 'change') : 'The agent suggests ' + plural(nn, 'change')); break;
     case 'agentok': var a = S.agentLog.find(function(x){ return x.id === id; }); if (a && a.status === 'proposed'){ applyAct(a); a.status = 'done'; save(); if (a.type === 'boost'){ location.hash = '#org-promote'; } else { rerender(); toast(a.type === 'price' ? 'Price updated' : a.type === 'nudge' ? 'Nudges sent (demo)' : 'Drafts ready'); } } break;
     case 'agentno': var a2 = S.agentLog.find(function(x){ return x.id === id; }); if (a2){ a2.status = 'dismissed'; save(); rerender(); } break;
@@ -2179,9 +2173,6 @@ document.addEventListener('click', function(evt){
     case 'tobuy': var bb = $('#buybox'); if (bb){ bb.scrollIntoView({ behavior:RM ? 'auto' : 'smooth', block:'center' }); var fb = $('#buybox .btn:not([disabled]), #buybox input'); if (fb) setTimeout(function(){ try { fb.focus({ preventScroll:true }); } catch (x) {} }, RM ? 0 : 400); } break;
   }
 });
-function upgradeModal(what){
-  openModal(mHead('Onsite Pro') + (what ? '<p class="small acc" style="margin-top:0">' + esc(what) + ' is a Pro feature.</p>' : '') + '<div class="h1" style="font-size:48px">' + money(PRO) + '<span class="small muted" style="font-family:var(--sans)"> / month</span></div><ul class="rows small" style="margin:14px 0 18px"><li>AI agent on autopilot</li><li>Rep codes, leaderboard and nudges</li><li>Full forecasts and auto-written posts</li></ul><button class="btn block" data-act="confirmpro">Start Pro (demo, no charge)</button>');
-}
 function localInput(iso){ var d = new Date(iso); function p(n){ return String(n).padStart(2, '0'); } return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
 function openEdit(id){
   var e = ev(id); if (!e) return; var x = info(e);
