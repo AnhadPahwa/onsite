@@ -1566,7 +1566,7 @@ function meView(){
       '<div class="panel"><div class="panel-h"><span class="h3">Saved</span><span class="small muted">' + plural(savedEv.length + likedEv.length, 'event') + '</span></div>' + (savedEv.concat(likedEv.filter(function(e){ return savedEv.indexOf(e) < 0; })).length ? '<div class="stack" style="gap:10px">' + savedEv.concat(likedEv.filter(function(e){ return savedEv.indexOf(e) < 0; })).slice(0, 4).map(function(e){ return miniRow(e); }).join('') + '</div>' : '<p class="small muted">Like or save events in Discover to keep them here. It also improves your recommendations.</p>') + '</div>' +
     '</div>' +
     (me.searches.length ? '<div class="panel" style="margin-top:20px"><div class="panel-h"><span class="h3">Saved searches</span><span class="small muted">We tell you about new matches</span></div><ul class="rows">' + me.searches.map(function(x){ return '<li><button class="plain" data-act="ask" data-q="' + esc(x.q) + '">' + ic('search', ' style="width:16px;height:16px"') + esc(x.q) + '</button><span class="row" style="gap:10px"><span class="tiny muted">' + plural(searchIds(x.q).length, 'event') + '</span><button class="btn ghost sm" data-act="unsavesearch" data-q="' + esc(x.q) + '">Remove</button></span></li>'; }).join('') + '</ul></div>' : '') +
-    '<div class="row" style="margin-top:28px"><button class="btn ghost sm" data-act="feedback">Give feedback</button><button class="btn ghost sm" data-act="demostart">Watch the 2-minute demo</button><a class="btn ghost sm" href="#safety">How we keep you safe</a><a class="btn ghost sm g-phone" href="#about">About</a><a class="btn ghost sm g-phone" href="#pricing">Pricing</a><button class="btn danger sm" data-act="reset">Reset demo data</button></div>' +
+    '<div class="row" style="margin-top:28px">' + (FB.owner ? '<a class="btn sm" href="#inbox">Feedback inbox</a>' : '') + '<button class="btn ghost sm" data-act="feedback">Give feedback</button><button class="btn ghost sm" data-act="demostart">Watch the 2-minute demo</button><a class="btn ghost sm" href="#safety">How we keep you safe</a><a class="btn ghost sm g-phone" href="#about">About</a><a class="btn ghost sm g-phone" href="#pricing">Pricing</a><button class="btn danger sm" data-act="reset">Reset demo data</button></div>' +
   '</div>';
 }
 
@@ -2503,7 +2503,7 @@ var FB = { db:null, uid:null, owner:false, list:null, loading:false, err:'' }, F
       return Promise.all([u.isOwner().catch(function(){ return false; }), u.canEdit().catch(function(){ return false; }), u.id ? u.id().catch(function(){ return null; }) : null]).then(function(r){
         FB.owner = !!(r[0] || r[1]); FB.uid = r[2] || null;
         var l = $('#inboxLink'); if (l) l.hidden = !FB.owner;
-        if (parse().name === 'inbox') rerender();
+        if (parse().name === 'inbox' || parse().name === 'me') rerender();
       });
     }).catch(function(){});
     window.claude.use('db').then(function(d){ FB.db = d || null; if (parse().name === 'inbox') rerender(); }).catch(function(){});
