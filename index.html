@@ -1,7 +1,4 @@
-<!doctype html><html><head><meta charset=utf8>
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=3b53f3b0-9ca5-4063-9867-fa1b38bdf644
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0c0c0b;color:#f2f0ea}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Onsite</title>
 <meta name="description" content="Student nights without the scams. Concept demo, no real payments.">
 <meta name="theme-color" content="#0c0c0b">
@@ -9,7 +6,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Onsite">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230c0c0b'/%3E%3Ctext x='50%25' y='62%25' font-family='Georgia,serif' font-size='120' fill='%23f2f0ea' text-anchor='middle'%3EO%3C/text%3E%3Ccircle cx='138' cy='128' r='12' fill='%23d7ff3a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -661,9 +660,42 @@ footer{padding-bottom:96px}
 .arr i{display:block;width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px}
 .arrl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
 .cd{margin:10px 0 0;font:600 18px ui-monospace,Menlo,monospace;color:var(--accent);font-variant-numeric:tabular-nums}
+/* ---- app feel ---- */
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.skip{position:fixed;left:12px;top:calc(8px + env(safe-area-inset-top,0px));z-index:200;padding:10px 14px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:600;transform:translateY(-200%)}
+.skip:focus{transform:none}
+#app:focus{outline:0}
+#modal,.dlg,.attscroll{overscroll-behavior:contain}
+.btn,.iconbtn,.me-btn,.plain,.chip,.story,.wrow,.bottombar a,.mode a,.onb button,.card,.post-media{transition:transform .12s ease,opacity .12s ease}
+.btn:active,.iconbtn:active,.me-btn:active,.chip:active,.wrow:active,.onb button:active{transform:scale(.97)}
+.plain:active,.story:active,.bottombar a:active{transform:scale(.92)}
+.card:active,.post-media:active{opacity:.85}
+.plain.on .ic{animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{50%{transform:scale(1.25)}}
+@media(max-width:759px){
+  .fab{display:none}
+  .bottombar{padding-top:4px}
+  .bottombar a{font-weight:500;letter-spacing:.01em}
+  .bottombar a.on::before{content:'';position:absolute;top:2px;width:28px;height:3px;border-radius:2px;background:var(--accent)}
+}
+@media(display-mode:standalone){
+  footer,.keyhint,.hdr-demo{display:none!important}
+  body{overscroll-behavior-y:none;-webkit-user-select:none;user-select:none}
+  input,textarea,[contenteditable],.post-copy,.kv{-webkit-user-select:text;user-select:text}
+}
+/* posters: soft light + depth instead of flat bands */
+.poster{box-shadow:inset 0 -140px 120px -60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.p-split{background:radial-gradient(120% 70% at 85% 0%,color-mix(in srgb,var(--c2) 70%,#fff) 0,transparent 55%),linear-gradient(165deg,var(--c1) 30%,var(--c2) 115%)}
+.p-radial{background:radial-gradient(circle at 28% 78%,var(--c2) 0,transparent 58%),radial-gradient(80% 60% at 90% 10%,color-mix(in srgb,var(--c1) 60%,#fff) 0,transparent 60%),var(--c1)}
+.p-stripe{background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.35)),repeating-linear-gradient(135deg,var(--c1) 0 22px,var(--c2) 22px 24px)}
+.p-orb::before{filter:blur(2px);box-shadow:0 0 80px 10px color-mix(in srgb,var(--c2) 60%,transparent)}
+.p-ring::before{box-shadow:0 0 60px color-mix(in srgb,var(--c2) 50%,transparent),inset 0 0 40px color-mix(in srgb,var(--c2) 40%,transparent)}
 @keyframes sheetin{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
 <div class="grain" aria-hidden="true"></div>
 <div id="intro" aria-hidden="true">
   <div class="intro-mark"><span style="--i:0">O</span><span style="--i:1">n</span><span style="--i:2">s</span><span style="--i:3">i</span><span style="--i:4">t</span><span style="--i:5">e</span><span class="dot" style="--i:6">.</span></div>
@@ -676,7 +708,7 @@ footer{padding-bottom:96px}
     <span class="ptitle" id="ptitle" aria-hidden="true"></span>
     <form class="topsearch" data-form="topsearch" role="search">
       <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input name="q" placeholder="Try “club night under £10 this Friday”" aria-label="Search events" autocomplete="off">
+      <input name="q" placeholder="Try “club night under £10 this Friday”…" aria-label="Search events" autocomplete="off">
     </form>
     <button class="btn ghost sm hdr-demo" data-act="demostart" style="margin-left:auto">Start demo</button>
     <nav class="mode" aria-label="Mode"><a href="#discover" id="modeS">Going out</a><a href="#org" id="modeO">Organising</a></nav>
@@ -686,7 +718,7 @@ footer{padding-bottom:96px}
 </header>
 <nav class="subnav" aria-label="Sections"><div class="shell" id="subnav"></div></nav>
 
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
 
 <footer>
   <div class="shell">
@@ -1127,7 +1159,7 @@ function discoverView(){
   return '<div class="shell page"><div class="cols feed">' +
     '<div>' +
       myHolds().slice(0, 1).map(function(hr){ var he = ev(hr.eventId); return he ? '<div class="panel acc-b holdban" role="status"><div><p class="eyebrow acc" style="margin:0 0 4px">Ticket held for you</p><b>' + esc(he.title) + '</b><span class="small muted"> · ' + money(hr.price) + '</span></div><span class="row" style="gap:12px"><span class="tm2">' + holdSpan(hr) + '</span><button class="btn sm" data-act="buyresale" data-id="' + hr.id + '">Pay now</button></span></div>' : ''; }).join('') +
-      '<div class="panel democard demo-cta" style="margin-bottom:18px"><div><p class="eyebrow acc" style="margin:0 0 4px">New here?</p><span class="small muted">See the whole app in 2 minutes, step by step.</span></div><button class="btn sm" data-act="demostart">Start demo</button></div>' +
+      (S.onb ? '' : '<div class="panel democard demo-cta" style="margin-bottom:18px"><div><p class="eyebrow acc" style="margin:0 0 4px">New here?</p><span class="small muted">See the whole app in 2 minutes, step by step.</span></div><button class="btn sm" data-act="demostart">Start demo</button></div>') +
       '<div class="stories" aria-label="Stories">' + hosts.slice(0, 10).map(function(e){ return '<button class="story' + (isBoosted(e) ? ' boost' : '') + '" data-act="story" data-id="' + e.id + '"><span class="ring"><span style="background:' + colFor(e.host) + '">' + initials(e.host) + '</span></span><small>' + esc(e.host) + '</small></button>'; }).join('') + '</div>' +
       '<div class="feedlist">' + items.join('') + '</div>' +
     '</div>' +
@@ -1144,7 +1176,7 @@ function discoverView(){
 function postHTML(e, aff, spon){
   var liked = S.me.liked.indexOf(e.id) > -1, saved = S.me.saved.indexOf(e.id) > -1, fr = friendsGoing(e);
   return '<article class="post fade">' +
-    '<header class="post-h"><span class="av" style="background:' + colFor(e.host) + '">' + initials(e.host) + '</span><div><b>' + esc(e.host) + '</b><span>' + (spon ? 'Sponsored · ' : '') + esc(e.area) + ' · ' + mins(e) + ' min from campus</span></div>' + (spon ? '<span class="pill spon">Sponsored</span>' : '') + '</header>' +
+    '<header class="post-h"><span class="av" style="background:' + colFor(e.host) + '">' + initials(e.host) + '</span><div><b>' + esc(e.host) + '</b><span>' + esc(e.area) + ' · ' + mins(e) + ' min from campus</span></div>' + (spon ? '<span class="pill spon">Sponsored</span>' : '') + '</header>' +
     '<a class="post-media" href="#event-' + e.id + '" aria-label="' + esc(e.title) + '">' + poster(e, 'sq') + '</a>' +
     '<div class="post-b">' +
       '<div class="acts"><button class="plain' + (liked ? ' on' : '') + '" data-act="like" data-id="' + e.id + '" aria-pressed="' + liked + '" aria-label="Like">' + ic('heart') + '<span>' + k(e.likes) + '</span></button>' +
@@ -1464,7 +1496,7 @@ function meView(){
       '<div class="panel"><div class="panel-h"><span class="h3">Saved</span><span class="small muted">' + plural(savedEv.length + likedEv.length, 'event') + '</span></div>' + (savedEv.concat(likedEv.filter(function(e){ return savedEv.indexOf(e) < 0; })).length ? '<div class="stack" style="gap:10px">' + savedEv.concat(likedEv.filter(function(e){ return savedEv.indexOf(e) < 0; })).slice(0, 4).map(function(e){ return miniRow(e); }).join('') + '</div>' : '<p class="small muted">Like or save events in Discover to keep them here. It also improves your recommendations.</p>') + '</div>' +
     '</div>' +
     (me.searches.length ? '<div class="panel" style="margin-top:20px"><div class="panel-h"><span class="h3">Saved searches</span><span class="small muted">We tell you about new matches</span></div><ul class="rows">' + me.searches.map(function(x){ return '<li><button class="plain" data-act="ask" data-q="' + esc(x.q) + '">' + ic('search', ' style="width:16px;height:16px"') + esc(x.q) + '</button><span class="row" style="gap:10px"><span class="tiny muted">' + plural(searchIds(x.q).length, 'event') + '</span><button class="btn ghost sm" data-act="unsavesearch" data-q="' + esc(x.q) + '">Remove</button></span></li>'; }).join('') + '</ul></div>' : '') +
-    '<div class="row" style="margin-top:28px"><a class="btn ghost sm" href="#safety">How we keep you safe</a><button class="btn danger sm" data-act="reset">Reset demo data</button></div>' +
+    '<div class="row" style="margin-top:28px"><button class="btn ghost sm" data-act="feedback">Give feedback</button><button class="btn ghost sm" data-act="demostart">Watch the 2-minute demo</button><a class="btn ghost sm" href="#safety">How we keep you safe</a><button class="btn danger sm" data-act="reset">Reset demo data</button></div>' +
   '</div>';
 }
 
@@ -2071,7 +2103,7 @@ document.addEventListener('click', function(evt){
     case 'fbcopy': var ft = $('#fbCopyTxt'); if (ft){ try { navigator.clipboard.writeText(ft.value).then(function(){ toast('Copied'); }, function(){ ft.select(); toast('Select the text to copy it'); }); } catch (x) { ft.select(); } } break;
     case 'inboxrefresh': FB.list = null; loadInbox(); break;
     case 'onbpick': onbStep(v); break;
-    case 'onbdone': S.onb = v || 'skip'; save(); closeModal(true); if (v === 'org'){ if (location.hash === '#org') render(); else location.hash = '#org'; } else if (v === 'student'){ if (location.hash !== '#discover' && location.hash !== '') location.hash = '#discover'; } break;
+    case 'onbdone': S.onb = v || 'skip'; save(); closeModal(true); rerender(); if (v === 'org'){ if (location.hash === '#org') render(); else location.hash = '#org'; } else if (v === 'student'){ if (location.hash !== '#discover' && location.hash !== '') location.hash = '#discover'; } break;
     case 'demostart': S.onb = S.onb || 'skip'; save(); closeModal(true); demoStart(); break;
     case 'demonav': demoGo(DM.i + Number(el.getAttribute('data-d'))); break;
     case 'demoexit': demoExit(); break;
@@ -2605,7 +2637,8 @@ function maybeOnboard(){ if (!S.onb && !DM.on && !$('#modal').classList.contains
 (function(){ try { var raw = localStorage.getItem(SNAP); if (raw){ var back = JSON.parse(raw); localStorage.removeItem(SNAP); if (back && back.v === 2 && Array.isArray(back.events)){ S = back; save(); } } } catch (e) {} })();
 
 render();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 })();
 </script>
 
-</body></html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="3b53f3b0-9ca5-4063-9867-fa1b38bdf644" data-app-host="app.netlify.com" data-account-tier="free"></script>
+</body></html>
