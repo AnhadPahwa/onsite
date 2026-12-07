@@ -782,7 +782,7 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <footer>
   <div class="shell">
     <div><b>Onsite.</b><br>Student nights, without the scams. Launching at Imperial first.<br><span class="faint">Concept demo: no real payments, and all events and people are made up. Not affiliated with any students' union.</span></div>
-    <nav aria-label="Footer"><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#safety">Safety</a><a href="#door">Door scanner</a><a href="#inbox" id="inboxLink" hidden>Feedback inbox</a></nav>
+    <nav aria-label="Footer"><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#safety">Safety</a><a href="#door">Door scanner</a></nav>
     <span class="keyhint faint tiny">Press <span class="kbd">?</span> for keyboard shortcuts</span>
   </div>
 </footer>
@@ -1566,7 +1566,7 @@ function meView(){
       '<div class="panel"><div class="panel-h"><span class="h3">Saved</span><span class="small muted">' + plural(savedEv.length + likedEv.length, 'event') + '</span></div>' + (savedEv.concat(likedEv.filter(function(e){ return savedEv.indexOf(e) < 0; })).length ? '<div class="stack" style="gap:10px">' + savedEv.concat(likedEv.filter(function(e){ return savedEv.indexOf(e) < 0; })).slice(0, 4).map(function(e){ return miniRow(e); }).join('') + '</div>' : '<p class="small muted">Like or save events in Discover to keep them here. It also improves your recommendations.</p>') + '</div>' +
     '</div>' +
     (me.searches.length ? '<div class="panel" style="margin-top:20px"><div class="panel-h"><span class="h3">Saved searches</span><span class="small muted">We tell you about new matches</span></div><ul class="rows">' + me.searches.map(function(x){ return '<li><button class="plain" data-act="ask" data-q="' + esc(x.q) + '">' + ic('search', ' style="width:16px;height:16px"') + esc(x.q) + '</button><span class="row" style="gap:10px"><span class="tiny muted">' + plural(searchIds(x.q).length, 'event') + '</span><button class="btn ghost sm" data-act="unsavesearch" data-q="' + esc(x.q) + '">Remove</button></span></li>'; }).join('') + '</ul></div>' : '') +
-    '<div class="row" style="margin-top:28px">' + (FB.owner ? '<a class="btn sm" href="#inbox">Feedback inbox</a>' : '') + '<button class="btn ghost sm" data-act="feedback">Give feedback</button><button class="btn ghost sm" data-act="demostart">Watch the 2-minute demo</button><a class="btn ghost sm" href="#safety">How we keep you safe</a><a class="btn ghost sm g-phone" href="#about">About</a><a class="btn ghost sm g-phone" href="#pricing">Pricing</a><button class="btn danger sm" data-act="reset">Reset demo data</button></div>' +
+    '<div class="row" style="margin-top:28px">' + '<button class="btn ghost sm" data-act="feedback">Give feedback</button><button class="btn ghost sm" data-act="demostart">Watch the 2-minute demo</button><a class="btn ghost sm" href="#safety">How we keep you safe</a><a class="btn ghost sm g-phone" href="#about">About</a><a class="btn ghost sm g-phone" href="#pricing">Pricing</a><button class="btn danger sm" data-act="reset">Reset demo data</button></div>' +
   '</div>';
 }
 
@@ -1967,8 +1967,8 @@ function notFound(){ return '<div class="shell page"><div class="empty"><div cla
 /* ================= router + nav ================= */
 var NAV_S = [['', 'Discover', 'home'], ['explore', 'Explore', 'search'], ['resale', 'Resale', 'swap'], ['tickets', 'Tickets', 'ticket'], ['me', 'You', 'user']];
 var NAV_O = [['org', 'Overview', 'chart'], ['org/events', 'Events', 'cal'], ['org/promote', 'Promote', 'mega'], ['org/reps', 'Reps & payouts', 'users'], ['door', 'Door', 'scan']];
-var routes = { '':discoverView, explore:exploreView, event:eventView, checkout:checkoutView, confirmation:confView, tickets:ticketsView, resale:resaleView, me:meView, org:orgView, 'org/events':orgEventsView, 'org/promote':orgPromoteView, 'org/reps':orgRepsView, 'org/tonight':tonightView, pricing:pricingView, about:aboutView, safety:safetyView, door:doorView, inbox:inboxView, alerts:alertsView, claim:claimView };
-var TITLES = { '':'Discover', explore:'Explore', event:'Event page', checkout:'Checkout', confirmation:'Confirmed', tickets:'My tickets', resale:'Resale', me:'You', org:'Overview', 'org/events':'Events', 'org/promote':'Promote', 'org/reps':'Reps & payouts', 'org/tonight':'Event day', pricing:'Pricing', about:'About', safety:'Safety', door:'Door scanner', inbox:'Feedback inbox', alerts:'Notifications', claim:'Claim ticket' };
+var routes = { '':discoverView, explore:exploreView, event:eventView, checkout:checkoutView, confirmation:confView, tickets:ticketsView, resale:resaleView, me:meView, org:orgView, 'org/events':orgEventsView, 'org/promote':orgPromoteView, 'org/reps':orgRepsView, 'org/tonight':tonightView, pricing:pricingView, about:aboutView, safety:safetyView, door:doorView, alerts:alertsView, claim:claimView };
+var TITLES = { '':'Discover', explore:'Explore', event:'Event page', checkout:'Checkout', confirmation:'Confirmed', tickets:'My tickets', resale:'Resale', me:'You', org:'Overview', 'org/events':'Events', 'org/promote':'Promote', 'org/reps':'Reps & payouts', 'org/tonight':'Event day', pricing:'Pricing', about:'About', safety:'Safety', door:'Door scanner', alerts:'Notifications', claim:'Claim ticket' };
 var last = null;
 function parse(){ var h = location.hash.replace(/^#\/?/, ''); try { h = decodeURIComponent(h); } catch (e) {} if (!h || h === 'discover') return { name:'' }; if (h.indexOf('org-') === 0) return { name:'org/' + h.slice(4) }; var i = h.indexOf('-'); if (i < 0) return { name:h }; return { name:h.slice(0, i), arg:h.slice(i + 1) }; }
 function render(keep){
@@ -2163,9 +2163,6 @@ document.addEventListener('click', function(evt){
     case 'msgnow': e = ev(id); if (e){ openAttendees(id); $('#dlg').innerHTML = msgHTML(e); var mt3 = $('#mTxt'); if (mt3) mt3.focus(); } break;
     case 'sustep': setupKeep(); SU.step = Number(v); $('#dlg').innerHTML = setupHTML(); break;
     case 'keys': openKeys(); break;
-    case 'rate': FBF.rating = Number(v); $$('#dlg .rate button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); }); var re = $('#fbErr'); if (re) re.textContent = ''; break;
-    case 'fbcopy': var ft = $('#fbCopyTxt'); if (ft){ try { navigator.clipboard.writeText(ft.value).then(function(){ toast('Copied'); }, function(){ ft.select(); toast('Select the text to copy it'); }); } catch (x) { ft.select(); } } break;
-    case 'inboxrefresh': FB.list = null; loadInbox(); break;
     case 'onbpick': onbStep(v); break;
     case 'onbdone': S.onb = v || 'skip'; save(); closeModal(true); rerender(); if (v === 'org'){ if (location.hash === '#org') render(); else location.hash = '#org'; } else if (v === 'student'){ if (location.hash !== '#discover' && location.hash !== '') location.hash = '#discover'; } break;
     case 'demostart': S.onb = S.onb || 'skip'; save(); closeModal(true); demoStart(); break;
@@ -2334,16 +2331,6 @@ document.addEventListener('submit', function(evt){
     if (myTickets().some(function(t){ return t.eventId === me2.id && ['active', 'listed', 'used'].indexOf(t.status) > -1; })) note('msg-' + mid, me2.host + ': ' + me2.title, mtx.slice(0, 280), '#event-' + me2.id);
     save(); $('#dlg').innerHTML = attHTML(me2); rerender(); toast('Sent to ' + plural(sold(me2), 'ticket holder') + ' (demo)'); return;
   }
-  if (kind === 'feedback'){
-    var ferr = $('#fbErr');
-    if (!FBF.rating){ ferr.textContent = 'Pick a score from 1 to 5 first.'; return; }
-    var liked = val('liked'), conf = val('confusing'), ideas = val('ideas');
-    if (!liked && !conf && !ideas){ ferr.textContent = 'Write something in at least one box: what you liked, what confused you, or an idea.'; return; }
-    var resp = { rating:FBF.rating, liked:liked.slice(0, 1000), confusing:conf.slice(0, 1000), ideas:ideas.slice(0, 1000), screen:val('screen').slice(0, 60), name:val('fname').slice(0, 60), role:S.onb === 'org' ? 'Organiser' : S.onb === 'student' ? 'Student' : '', device:innerWidth < 760 ? 'Phone' : innerWidth < 1200 ? 'Tablet' : 'Laptop' };
-    var sb2 = $('#fbSend'); sb2.disabled = true; sb2.textContent = 'Sending…';
-    saveFeedback(resp).then(function(where){ feedbackDone(resp, where); });
-    return;
-  }
   if (kind === 'checkout'){
     var name = val('name'), email = val('email'), err = $('#coErr');
     if (name.length < 2){ err.textContent = 'Please enter your name.'; f.name.focus(); return; }
@@ -2494,85 +2481,12 @@ function placeOrder(name, email, method){
 }
 
 /* ================= feedback ================= */
-var FB = { db:null, uid:null, owner:false, list:null, loading:false, err:'' }, FBF = { rating:0 };
-(function(){
-  if (!(window.claude && typeof window.claude.use === 'function')) return;
-  try {
-    window.claude.use('user').then(function(u){
-      if (!u) return;
-      return Promise.all([u.isOwner().catch(function(){ return false; }), u.canEdit().catch(function(){ return false; }), u.id ? u.id().catch(function(){ return null; }) : null]).then(function(r){
-        FB.owner = !!(r[0] || r[1]); FB.uid = r[2] || null;
-        var l = $('#inboxLink'); if (l) l.hidden = !FB.owner;
-        if (parse().name === 'inbox' || parse().name === 'me') rerender();
-      });
-    }).catch(function(){});
-    window.claude.use('db').then(function(d){ FB.db = d || null; if (parse().name === 'inbox') rerender(); }).catch(function(){});
-  } catch (e) {}
-})();
-function localFeedback(){ try { var a = JSON.parse(localStorage.getItem('onsite_feedback') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-function saveLocalFeedback(r){ try { var a = localFeedback(); a.unshift(r); localStorage.setItem('onsite_feedback', JSON.stringify(a.slice(0, 50))); } catch (e) {} return 'local'; }
-function saveFeedback(r){
-  r.at = Date.now(); r.id = 'F' + rid(6);
-  if (!FB.db || !FB.uid) return Promise.resolve(saveLocalFeedback(r));
-  var ref;
-  try { ref = FB.db.doc('feedback/' + FB.uid); } catch (e) { return Promise.resolve(saveLocalFeedback(r)); }
-  return ref.get().then(function(s){
-    var d = s.exists ? (s.data() || {}) : {}, items = Array.isArray(d.items) ? d.items.slice(0, 29) : [];
-    items.unshift(r);
-    return ref.set({ items:items, updated:Date.now() });
-  }).then(function(){ FB.list = null; return 'cloud'; }, function(){ return saveLocalFeedback(r); });
-}
-function screenName(){ var r = parse(); if (DM.on) return 'Guided demo: ' + DEMO[DM.i].t; if (r.name === 'event'){ var e = ev(r.arg); return e ? 'Event page' : 'Event page'; } return TITLES[r.name] || 'Other'; }
+// Feedback goes to an external form: anyone can send without signing in, and only its owner reads responses.
+var FORM_URL = 'https://forms.gle/5sCexhMhJ71Ci7De6';
 function openFeedback(){
-  FBF.rating = 0;
-  var screens = ['Discover', 'Explore', 'Event page', 'Checkout', 'Confirmed', 'My tickets', 'Resale', 'You', 'Overview', 'Events', 'Promote', 'Reps & payouts', 'Door scanner', 'Pricing', 'About', 'Safety', 'Guided demo', 'The whole app'], cur = screenName();
-  if (screens.indexOf(cur) < 0) screens.unshift(cur);
-  openModal(mHead('Give feedback') + '<p class="muted small" style="margin-top:0">Takes a minute. It goes straight to the Onsite team.</p>' +
-    '<form data-form="feedback" novalidate>' +
-      '<div class="field"><label id="rateL">How easy was Onsite to use?</label><div class="rate" role="group" aria-labelledby="rateL">' + [1, 2, 3, 4, 5].map(function(n){ return '<button type="button" data-act="rate" data-v="' + n + '" aria-pressed="false" aria-label="' + n + ' out of 5">' + n + '</button>'; }).join('') + '</div><div class="rate-l"><span>Hard</span><span>Very easy</span></div></div>' +
-      '<div class="field"><label for="fbL">What did you like?</label><textarea id="fbL" name="liked" maxlength="1000" style="min-height:76px"></textarea></div>' +
-      '<div class="field"><label for="fbC">What was confusing?</label><textarea id="fbC" name="confusing" maxlength="1000" style="min-height:76px"></textarea></div>' +
-      '<div class="field"><label for="fbI">Any ideas for Onsite?</label><textarea id="fbI" name="ideas" maxlength="1000" style="min-height:76px" placeholder="A feature, a fix, anything…"></textarea></div>' +
-      '<div class="fields two"><div class="field"><label for="fbS">Which screen?</label><select id="fbS" name="screen">' + screens.map(function(s){ return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field"><label for="fbN">Your name (optional)</label><input id="fbN" name="fname" maxlength="60" autocomplete="name"></div></div>' +
-      '<div class="err" id="fbErr" role="alert"></div><button class="btn block" type="submit" id="fbSend" style="margin-top:6px">Send feedback</button>' +
-    '</form>');
-}
-function feedbackDone(r, where){
-  var txt = 'Onsite feedback\nScore: ' + r.rating + '/5\nScreen: ' + r.screen + '\nLiked: ' + (r.liked || '-') + '\nConfusing: ' + (r.confusing || '-') + '\nIdeas: ' + (r.ideas || '-') + (r.name ? '\nFrom: ' + r.name : '');
-  $('#dlg').innerHTML = mHead('Thank you') + (where === 'cloud'
-    ? '<p class="muted" style="margin-top:0">Your feedback is saved. The team reads every response.</p><button class="btn block" data-act="close">Back to Onsite</button>'
-    : '<p class="muted" style="margin-top:0">We couldn’t reach the feedback store from this view, so it’s saved on this device only. Copy it and send it to the person who shared Onsite with you.</p><textarea id="fbCopyTxt" readonly aria-label="Your feedback" style="min-height:130px">' + esc(txt) + '</textarea><div class="row" style="margin-top:12px"><button class="btn" data-act="fbcopy">Copy feedback</button><button class="btn ghost" data-act="close">Done</button></div>');
-  toast('Thanks for the feedback');
-}
-function loadInbox(){
-  if (FB.loading) return; FB.loading = true; FB.err = '';
-  if (!FB.db){ FB.list = []; FB.loading = false; rerender(); return; }
-  var tm = setTimeout(function(){ if (FB.loading){ FB.loading = false; FB.err = 'The feedback store didn’t answer. Try again in a moment.'; FB.list = FB.list || []; rerender(); } }, 10000);
-  FB.db.collection('feedback').get().then(function(q){
-    clearTimeout(tm); var out = [];
-    q.docs.forEach(function(d){ var b = d.data() || {}; (Array.isArray(b.items) ? b.items : []).forEach(function(it){ if (it && typeof it === 'object') out.push(it); }); });
-    FB.list = out; FB.loading = false; rerender();
-  }, function(){ clearTimeout(tm); FB.loading = false; FB.err = 'Couldn’t load responses from this view.'; FB.list = []; rerender(); });
-}
-function inboxView(){
-  if (!FB.owner) return '<div class="shell page"><div class="empty"><div class="h3">Only the Onsite team can read feedback</div><p>Want to add yours?</p><button class="btn" data-act="feedback">Give feedback</button></div></div>';
-  if (FB.list === null && !FB.loading) setTimeout(loadInbox, 0);
-  var all = (FB.list || []).map(function(x){ return Object.assign({ src:'Saved' }, x); }).concat(localFeedback().map(function(x){ return Object.assign({ src:'This device' }, x); }));
-  all.sort(function(a, b){ return (Number(b.at) || 0) - (Number(a.at) || 0); });
-  var n = all.length, avg = n ? sum(all, function(x){ return Number(x.rating) || 0; }) / n : 0;
-  var byScreen = {}; all.forEach(function(x){ var s = String(x.screen || 'Other'); byScreen[s] = (byScreen[s] || 0) + 1; });
-  var topS = Object.keys(byScreen).sort(function(a, b){ return byScreen[b] - byScreen[a]; })[0];
-  return '<div class="shell page"><div class="page-head"><div><p class="eyebrow">Private · only you can see this</p><h1 class="h1">Feedback inbox</h1></div><button class="btn ghost sm" data-act="inboxrefresh">Refresh</button></div>' +
-    (!FB.db ? '<div class="flag">The shared feedback store isn’t available in this view, so only responses saved on this device are shown.</div>' : '') +
-    (FB.err ? '<p class="err">' + esc(FB.err) + '</p>' : '') +
-    '<div class="stats" style="margin-bottom:24px"><div><small>Responses</small><b>' + n + '</b></div><div><small>Avg. ease score</small><b>' + (n ? avg.toFixed(1) : '–') + '</b><em>out of 5</em></div><div><small>Most mentioned screen</small><b style="font-size:24px">' + esc(topS || '–') + '</b></div><div><small>Status</small><b style="font-size:24px">' + (FB.loading ? 'Loading…' : 'Up to date') + '</b></div></div>' +
-    (n ? '<div class="panel">' + all.map(function(x){
-      var r = Math.max(0, Math.min(5, Math.round(Number(x.rating) || 0)));
-      return '<div class="fbitem"><div class="between"><span class="stars">' + r + '/5 ' + '●'.repeat(r) + '<span class="faint">' + '●'.repeat(5 - r) + '</span></span><span class="tiny muted">' + esc(x.name || 'Anonymous') + (x.role ? ' · ' + esc(x.role) : '') + (x.device ? ' · ' + esc(x.device) : '') + ' · ' + esc(x.screen || '') + ' · ' + (x.at ? esc(fmtDate(Number(x.at))) + ' ' + esc(fmtTime(Number(x.at))) : '') + ' · ' + esc(x.src) + '</span></div>' +
-        (x.ideas ? '<span class="q">Idea</span><p>' + esc(x.ideas) + '</p>' : '') + (x.liked ? '<span class="q">Liked</span><p>' + esc(x.liked) + '</p>' : '') + (x.confusing ? '<span class="q">Confusing</span><p>' + esc(x.confusing) + '</p>' : '') + '</div>';
-    }).join('') + '</div>' : '<div class="empty"><div class="h3">' + (FB.loading ? 'Loading responses…' : 'No feedback yet') + '</div><p>Share the link with testers. Every response lands here.</p></div>') +
-  '</div>';
+  openModal(mHead('Give feedback') + '<p class="muted" style="margin-top:0">What did you like, what was confusing, and any ideas? It takes a minute, needs no sign-in, and only the Onsite team reads it.</p>' +
+    '<a class="btn block" href="' + esc(FORM_URL) + '" target="_blank" rel="noopener">Open the feedback form</a>' +
+    '<p class="tiny muted" style="margin:10px 0 0">Opens in a new tab.</p>');
 }
 
 /* ================= onboarding ================= */
