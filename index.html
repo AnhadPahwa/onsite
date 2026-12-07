@@ -1,5 +1,6 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#000;color:#fff}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Onsite</title>
+<meta name="claude:search" content="A mobile-first concept app for student nights out: browse a photo feed of club nights, gigs and balls, buy tickets with a flat booking fee, and resell tickets at face value. It has an organiser side with sales charts, a door scanner and promotion tools. Black and white nightlife ticketing look with bold condensed type, similar to gig ticketing apps.">
 <meta name="description" content="Student nights without the scams. Concept demo, no real payments.">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -824,7 +825,7 @@ function colFor(s){ return COLS[hash32(s) % COLS.length]; }
 // Free-to-use Unsplash photos (unsplash.com/license).
 var PHOTO = { quiz:'photo-1788045367011-dd69175de012', neon:'photo-1578736641330-3155e606cd40', bonfire:'photo-1781728924578-6d3671e1f9c1', afro:'photo-1655459765544-39065b741a9e', salsa:'photo-1555489401-79c274997434', jazz:'photo-1415201364774-f6f0bb35f28f', bhangra:'photo-1762788109986-8dcd959eeccb', comedy:'photo-1527224857830-43a7acc85260', hack:'photo-1545128485-c400e7702796', ball:'photo-1792513790926-89a24421f9af', ad1:'photo-1566417713940-fe7c737a9ef2', ad2:'photo-1572116469696-31de0f17cc34' };
 var PHOTO_TYPE = { 'Club night':'photo-1555086156-e6c7353d283f', Gig:'photo-1541804627596-3b5b9ef58c93', Ball:'photo-1775346098928-cab0ac41b9a2', Society:'photo-1513625047154-f390b1b0df20' };
-function photoOf(x, w){ var id = PHOTO[x.id] || PHOTO_TYPE[x.type]; return id ? 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + (w || 900) + '&q=70' : ''; }
+function photoOf(x, w){ var id = PHOTO[x.id] || PHOTO_TYPE[x.type]; return id ? 'img/' + id + '.jpg' : ''; }
 function hostPhoto(n){ var e = S.events.find(function(x){ return x.host === n && photoOf(x); }) || S.ads.find(function(a){ return a.venue === n && photoOf(a); }); return e ? photoOf(e, 160) : ''; }
 function hostBg(n){ var u = hostPhoto(n); return u ? '#222 center/cover no-repeat url(' + u + ')' : colFor(n); }
 function hostIn(n){ return hostPhoto(n) ? '' : initials(n); }
@@ -2697,7 +2698,8 @@ function maybeOnboard(){ if (!S.onb && !DM.on && !$('#modal').classList.contains
 (function(){ try { var raw = localStorage.getItem(SNAP); if (raw){ var back = JSON.parse(raw); localStorage.removeItem(SNAP); if (back && back.v === 2 && Array.isArray(back.events)){ S = back; save(); } } } catch (e) {} })();
 
 render();
-if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+// Sandboxed hosts (e.g. shared artifacts) forbid service workers; the app works without one.
+try { if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', function(){ try { navigator.serviceWorker.register('sw.js').catch(function(){}); } catch (e) {} }); } catch (e) {}
 })();
 </script>
 
