@@ -2337,9 +2337,9 @@ document.addEventListener('submit', function(evt){
   if (kind === 'feedback'){
     var ferr = $('#fbErr');
     if (!FBF.rating){ ferr.textContent = 'Pick a score from 1 to 5 first.'; return; }
-    var liked = val('liked'), conf = val('confusing');
-    if (!liked && !conf){ ferr.textContent = 'Tell us one thing you liked or one thing that confused you.'; return; }
-    var resp = { rating:FBF.rating, liked:liked.slice(0, 1000), confusing:conf.slice(0, 1000), screen:val('screen').slice(0, 60), name:val('fname').slice(0, 60), role:S.onb === 'org' ? 'Organiser' : S.onb === 'student' ? 'Student' : '', device:innerWidth < 760 ? 'Phone' : innerWidth < 1200 ? 'Tablet' : 'Laptop' };
+    var liked = val('liked'), conf = val('confusing'), ideas = val('ideas');
+    if (!liked && !conf && !ideas){ ferr.textContent = 'Write something in at least one box: what you liked, what confused you, or an idea.'; return; }
+    var resp = { rating:FBF.rating, liked:liked.slice(0, 1000), confusing:conf.slice(0, 1000), ideas:ideas.slice(0, 1000), screen:val('screen').slice(0, 60), name:val('fname').slice(0, 60), role:S.onb === 'org' ? 'Organiser' : S.onb === 'student' ? 'Student' : '', device:innerWidth < 760 ? 'Phone' : innerWidth < 1200 ? 'Tablet' : 'Laptop' };
     var sb2 = $('#fbSend'); sb2.disabled = true; sb2.textContent = 'Sending…';
     saveFeedback(resp).then(function(where){ feedbackDone(resp, where); });
     return;
@@ -2532,13 +2532,14 @@ function openFeedback(){
       '<div class="field"><label id="rateL">How easy was Onsite to use?</label><div class="rate" role="group" aria-labelledby="rateL">' + [1, 2, 3, 4, 5].map(function(n){ return '<button type="button" data-act="rate" data-v="' + n + '" aria-pressed="false" aria-label="' + n + ' out of 5">' + n + '</button>'; }).join('') + '</div><div class="rate-l"><span>Hard</span><span>Very easy</span></div></div>' +
       '<div class="field"><label for="fbL">What did you like?</label><textarea id="fbL" name="liked" maxlength="1000" style="min-height:76px"></textarea></div>' +
       '<div class="field"><label for="fbC">What was confusing?</label><textarea id="fbC" name="confusing" maxlength="1000" style="min-height:76px"></textarea></div>' +
+      '<div class="field"><label for="fbI">Any ideas for Onsite?</label><textarea id="fbI" name="ideas" maxlength="1000" style="min-height:76px" placeholder="A feature, a fix, anything…"></textarea></div>' +
       '<div class="fields two"><div class="field"><label for="fbS">Which screen?</label><select id="fbS" name="screen">' + screens.map(function(s){ return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select></div>' +
       '<div class="field"><label for="fbN">Your name (optional)</label><input id="fbN" name="fname" maxlength="60" autocomplete="name"></div></div>' +
       '<div class="err" id="fbErr" role="alert"></div><button class="btn block" type="submit" id="fbSend" style="margin-top:6px">Send feedback</button>' +
     '</form>');
 }
 function feedbackDone(r, where){
-  var txt = 'Onsite feedback\nScore: ' + r.rating + '/5\nScreen: ' + r.screen + '\nLiked: ' + (r.liked || '-') + '\nConfusing: ' + (r.confusing || '-') + (r.name ? '\nFrom: ' + r.name : '');
+  var txt = 'Onsite feedback\nScore: ' + r.rating + '/5\nScreen: ' + r.screen + '\nLiked: ' + (r.liked || '-') + '\nConfusing: ' + (r.confusing || '-') + '\nIdeas: ' + (r.ideas || '-') + (r.name ? '\nFrom: ' + r.name : '');
   $('#dlg').innerHTML = mHead('Thank you') + (where === 'cloud'
     ? '<p class="muted" style="margin-top:0">Your feedback is saved. The team reads every response.</p><button class="btn block" data-act="close">Back to Onsite</button>'
     : '<p class="muted" style="margin-top:0">We couldn’t reach the feedback store from this view, so it’s saved on this device only. Copy it and send it to the person who shared Onsite with you.</p><textarea id="fbCopyTxt" readonly aria-label="Your feedback" style="min-height:130px">' + esc(txt) + '</textarea><div class="row" style="margin-top:12px"><button class="btn" data-act="fbcopy">Copy feedback</button><button class="btn ghost" data-act="close">Done</button></div>');
@@ -2569,7 +2570,7 @@ function inboxView(){
     (n ? '<div class="panel">' + all.map(function(x){
       var r = Math.max(0, Math.min(5, Math.round(Number(x.rating) || 0)));
       return '<div class="fbitem"><div class="between"><span class="stars">' + r + '/5 ' + '●'.repeat(r) + '<span class="faint">' + '●'.repeat(5 - r) + '</span></span><span class="tiny muted">' + esc(x.name || 'Anonymous') + (x.role ? ' · ' + esc(x.role) : '') + (x.device ? ' · ' + esc(x.device) : '') + ' · ' + esc(x.screen || '') + ' · ' + (x.at ? esc(fmtDate(Number(x.at))) + ' ' + esc(fmtTime(Number(x.at))) : '') + ' · ' + esc(x.src) + '</span></div>' +
-        (x.liked ? '<span class="q">Liked</span><p>' + esc(x.liked) + '</p>' : '') + (x.confusing ? '<span class="q">Confusing</span><p>' + esc(x.confusing) + '</p>' : '') + '</div>';
+        (x.ideas ? '<span class="q">Idea</span><p>' + esc(x.ideas) + '</p>' : '') + (x.liked ? '<span class="q">Liked</span><p>' + esc(x.liked) + '</p>' : '') + (x.confusing ? '<span class="q">Confusing</span><p>' + esc(x.confusing) + '</p>' : '') + '</div>';
     }).join('') + '</div>' : '<div class="empty"><div class="h3">' + (FB.loading ? 'Loading responses…' : 'No feedback yet') + '</div><p>Share the link with testers. Every response lands here.</p></div>') +
   '</div>';
 }
