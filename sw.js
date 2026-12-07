@@ -1,5 +1,5 @@
 // Bump CACHE when shipping a new index.html so old shells are dropped.
-const CACHE = 'onsite-v1';
+const CACHE = 'onsite-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -27,8 +27,8 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Own files and Google Fonts: serve cached, refresh in the background.
-  if (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
+  // Own files, Google Fonts and event photos: serve cached, refresh in the background.
+  if (url.origin === location.origin || /^(fonts\.(googleapis|gstatic)|images\.unsplash)\.com$/.test(url.hostname)) {
     e.respondWith(caches.open(CACHE).then(async c => {
       const hit = await c.match(req);
       const net = fetch(req).then(res => { if (res.ok || res.type === 'opaque') c.put(req, res.clone()); return res; }).catch(() => hit);

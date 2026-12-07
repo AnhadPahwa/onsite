@@ -1,7 +1,7 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0c0c0b;color:#f2f0ea}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#000;color:#fff}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Onsite</title>
 <meta name="description" content="Student nights without the scams. Concept demo, no real payments.">
-<meta name="theme-color" content="#0c0c0b">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,12 +11,12 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0c0c0b;--bg2:#151514;--bg3:#1e1e1c;--bg4:#2a2a27;--fg:#f2f0ea;--muted:#9a978e;--faint:#6d6a63;--line:rgba(242,240,234,.1);--line2:rgba(242,240,234,.18);
-  --accent:#d7ff3a;--ink:#11110f;--paper:#f2f0ea;--danger:#ff6b5b;--ok:#5be38a;--warn:#ffbe5a;
-  --r:10px;--r2:16px;--serif:'Instrument Serif',Georgia,serif;--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#000;--bg2:#0f0f0f;--bg3:#1a1a1a;--bg4:#2a2a2a;--fg:#fff;--muted:#a1a1a1;--faint:#6b6b6b;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.2);
+  --accent:#fff;--ink:#000;--paper:#fff;--danger:#ff6b5b;--ok:#5be38a;--warn:#ffbe5a;
+  --r:10px;--r2:16px;--serif:'Anton',Impact,'Arial Narrow Bold',sans-serif;--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --top:64px;--bottom:0px;
   color-scheme:dark;
@@ -136,7 +136,7 @@ h1,h2,h3{font-weight:400;margin:0}
 .chip .x{opacity:.7}
 .pill{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-weight:600}
 .pill.live{background:var(--accent);color:var(--ink);border-color:var(--accent)}
-.pill.spon{border-color:rgba(215,255,58,.5);color:var(--accent)}
+.pill.spon{border-color:rgba(255,255,255,.5);color:var(--accent)}
 .pill.red{color:var(--danger);border-color:rgba(255,107,91,.45)}
 .pill.ok{color:var(--ok);border-color:rgba(91,227,138,.45)}
 
@@ -271,7 +271,7 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;accen
 .tix .pill.ok{color:#17723b;border-color:rgba(23,114,59,.4)}
 .tix.off{opacity:.62}
 .qrwrap{position:relative;width:140px;height:140px;border-radius:8px;overflow:hidden}
-.qrwrap::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(90deg,transparent,rgba(215,255,58,.6),transparent);mix-blend-mode:multiply;animation:sweep 2.4s linear infinite}
+.qrwrap::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);mix-blend-mode:multiply;animation:sweep 2.4s linear infinite}
 @keyframes sweep{to{left:120%}}
 .qr{width:140px;height:140px;color:var(--ink)}
 .live-meta{display:flex;align-items:center;gap:8px;font:600 12px ui-monospace,Menlo,monospace}
@@ -640,7 +640,7 @@ footer{padding-bottom:96px}
   .xpane{max-height:calc(100vh - var(--top) - 40px)}
 }
 /* resale holds */
-.holdbox{border:1px solid var(--accent);border-radius:var(--r);padding:14px;margin-bottom:16px;background:rgba(215,255,58,.06)}
+.holdbox{border:1px solid var(--accent);border-radius:var(--r);padding:14px;margin-bottom:16px;background:rgba(255,255,255,.06)}
 .holdbox .tm2,.holdban .tm2{font:600 22px ui-monospace,Menlo,monospace;color:var(--accent);font-variant-numeric:tabular-nums}
 .holdban{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .holdt{display:block;margin-top:4px;font:600 13px ui-monospace,Menlo,monospace;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -649,7 +649,7 @@ footer{padding-bottom:96px}
 .payrows .pv{text-align:right;flex:none}
 .payrows .pv b{display:block}
 /* queue, cancel, event day */
-.qpos{display:flex;gap:14px;align-items:center;border:1px solid var(--accent);border-radius:var(--r);padding:12px 14px;background:rgba(215,255,58,.06)}
+.qpos{display:flex;gap:14px;align-items:center;border:1px solid var(--accent);border-radius:var(--r);padding:12px 14px;background:rgba(255,255,255,.06)}
 .qpos .qn{font:400 44px/1 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums;flex:none}
 .qpos b{font-weight:600}
 .dangerzone{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
@@ -660,6 +660,50 @@ footer{padding-bottom:96px}
 .arr i{display:block;width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px}
 .arrl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
 .cd{margin:10px 0 0;font:600 18px ui-monospace,Menlo,monospace;color:var(--accent);font-variant-numeric:tabular-nums}
+/* ==== nightlife redesign ==== */
+.logo{font:400 26px/1 var(--serif);text-transform:uppercase;letter-spacing:.01em}
+.h1,.h2,.h3,.post h3,.poster .pt,.ad-media b,.intro-mark,.qpos .qn,.wrow b,.doorfs .big,.feat h3{text-transform:uppercase;letter-spacing:.005em}
+.h1{font-size:clamp(40px,9vw,76px);line-height:.92}
+.h2{font-size:clamp(28px,5vw,42px);line-height:.95}
+.h3{font-size:24px;line-height:1}
+.poster .so,.feat b.n{font-style:normal}
+.poster .pt{font-size:clamp(30px,7vw,44px);line-height:.92;overflow-wrap:anywhere;text-shadow:none}
+.poster.lg .pt{font-size:clamp(40px,11vw,64px)}
+.eyebrow{letter-spacing:.08em;font-weight:600}
+.eyebrow.acc,.pill.spon{color:var(--fg)}
+.btn{font-weight:700;letter-spacing:.01em}
+.btn:not(.ghost):not(.danger){background:var(--fg);color:var(--bg)}
+.pill.live{background:var(--fg);color:var(--bg)}
+/* photo posters */
+.poster.ph,.ad-media.ph{background:#111 var(--img) center/cover no-repeat}
+.poster.ph::before,.poster.ph::after,.ad-media.ph::before,.ad-media.ph::after{display:none}
+.poster.ph{box-shadow:inset 0 -160px 120px -50px rgba(0,0,0,.75)}
+.ad-media.ph{box-shadow:inset 0 -200px 140px -40px rgba(0,0,0,.85)}
+.poster .pd span{background:rgba(0,0,0,.6);backdrop-filter:none;border-radius:4px;letter-spacing:.08em}
+/* feed tiles: no card chrome */
+.post.tile{background:none;border:0;border-radius:0;overflow:visible}
+.post.tile .post-media{display:block;border-radius:6px;overflow:hidden}
+.post.tile .post-media .poster{aspect-ratio:4/5;border-radius:0}
+.post.tile .post-media .poster .pt{display:none}
+.post.tile .post-media .poster .pd span:last-child{display:none}
+.post.tile .post-b{padding:12px 0 0}
+.tl-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+.post.tile h3{font:400 30px/.95 var(--serif);text-transform:uppercase;margin:6px 0 6px;overflow-wrap:anywhere}
+.tl-where{font-size:14px;color:var(--muted)}
+.tl-fr{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:8px}
+.post.tile .post-f{margin-top:12px;padding-top:12px}
+.post.tile .price{font-size:18px;font-weight:700}
+.post.tile .acts{gap:4px}
+.post.tile .acts .plain{width:40px;justify-content:center}
+.post.tile .acts .btn{margin-left:6px;min-width:76px}
+.post.tile.ad .post-h{padding:0 0 10px}
+.post.tile.ad .ad-media{border-radius:6px}
+.post.tile.ad .post-b{padding:10px 0 0}
+.feedlist{gap:40px}
+/* stories: photo rings, white when boosted */
+.story .ring span{border-width:2px;color:var(--bg)}
+.story.boost .ring{background:var(--fg)}
+.av{color:var(--bg)}
 /* ---- app feel ---- */
 html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .skip{position:fixed;left:12px;top:calc(8px + env(safe-area-inset-top,0px));z-index:200;padding:10px 14px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:600;transform:translateY(-200%)}
@@ -696,7 +740,6 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
-<div class="grain" aria-hidden="true"></div>
 <div id="intro" aria-hidden="true">
   <div class="intro-mark"><span style="--i:0">O</span><span style="--i:1">n</span><span style="--i:2">s</span><span style="--i:3">i</span><span style="--i:4">t</span><span style="--i:5">e</span><span class="dot" style="--i:6">.</span></div>
   <p>Student nights, without the scams</p>
@@ -761,8 +804,16 @@ function plural(n, w, p){ return n + ' ' + (n === 1 ? w : (p || w + 's')); }
 function ago(t){ var s = Math.round((Date.now() - t) / 1000); return s < 60 ? s + 's ago' : Math.round(s / 60) + ' min ago'; }
 function k(n){ return n >= 1000 ? (Math.round(n / 100) / 10).toLocaleString('en-GB') + 'k' : String(n); }
 function initials(s){ return s.split(/\s+/).filter(function(w){ return /[A-Za-z]/.test(w[0]); }).slice(0, 2).map(function(w){ return w[0].toUpperCase(); }).join(''); }
-var COLS = ['#ffb4a2', '#cdb4db', '#a2d2ff', '#d7ff3a', '#ffd166', '#9be7c4', '#f7a8d8'];
+var COLS = ['#e5e5e5', '#cfcfcf', '#bdbdbd', '#d9d9d9', '#c4c4c4', '#ececec', '#b5b5b5'];
 function colFor(s){ return COLS[hash32(s) % COLS.length]; }
+// Free-to-use Unsplash photos (unsplash.com/license).
+var PHOTO = { quiz:'photo-1788045367011-dd69175de012', neon:'photo-1578736641330-3155e606cd40', bonfire:'photo-1781728924578-6d3671e1f9c1', afro:'photo-1655459765544-39065b741a9e', salsa:'photo-1555489401-79c274997434', jazz:'photo-1415201364774-f6f0bb35f28f', bhangra:'photo-1762788109986-8dcd959eeccb', comedy:'photo-1527224857830-43a7acc85260', hack:'photo-1545128485-c400e7702796', ball:'photo-1792513790926-89a24421f9af', ad1:'photo-1566417713940-fe7c737a9ef2', ad2:'photo-1572116469696-31de0f17cc34' };
+var PHOTO_TYPE = { 'Club night':'photo-1555086156-e6c7353d283f', Gig:'photo-1541804627596-3b5b9ef58c93', Ball:'photo-1775346098928-cab0ac41b9a2', Society:'photo-1513625047154-f390b1b0df20' };
+function photoOf(x, w){ var id = PHOTO[x.id] || PHOTO_TYPE[x.type]; return id ? 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + (w || 900) + '&q=70' : ''; }
+function hostPhoto(n){ var e = S.events.find(function(x){ return x.host === n && photoOf(x); }) || S.ads.find(function(a){ return a.venue === n && photoOf(a); }); return e ? photoOf(e, 160) : ''; }
+function hostBg(n){ var u = hostPhoto(n); return u ? '#222 center/cover no-repeat url(' + u + ')' : colFor(n); }
+function hostIn(n){ return hostPhoto(n) ? '' : initials(n); }
+
 
 /* icons */
 var IC = {
@@ -1111,7 +1162,8 @@ function riskHTML(r){
 
 /* ================= pieces ================= */
 function poster(e, cls){
-  return '<div class="poster p-' + e.style + ' ' + (cls || '') + '" style="--c1:' + e.c1 + ';--c2:' + e.c2 + '" aria-hidden="true"><div class="pd"><span>' + esc(e.type) + '</span><span>' + esc(fmtDate(e.date)) + '</span></div>' + (e.cancelled ? '<div class="so cx">Cancelled</div>' : isSoldOut(e) ? '<div class="so">Sold out</div>' : '') + '<div class="pt">' + esc(e.title) + '</div></div>';
+  var ph = photoOf(e);
+  return '<div class="poster p-' + e.style + ' ' + (cls || '') + (ph ? ' ph' : '') + '" style="--c1:' + e.c1 + ';--c2:' + e.c2 + (ph ? ';--img:url(' + ph + ')' : '') + '" aria-hidden="true"><div class="pd"><span>' + esc(e.type) + '</span><span>' + esc(fmtDate(e.date)) + '</span></div>' + (e.cancelled ? '<div class="so cx">Cancelled</div>' : isSoldOut(e) ? '<div class="so">Sold out</div>' : '') + '<div class="pt">' + esc(e.title) + '</div></div>';
 }
 function avsHTML(names){ return '<span class="avs" aria-hidden="true">' + names.slice(0, 3).map(function(n){ return '<span style="background:' + colFor(n) + '">' + initials(n) + '</span>'; }).join('') + '</span>'; }
 function card(e, spon){
@@ -1160,7 +1212,7 @@ function discoverView(){
     '<div>' +
       myHolds().slice(0, 1).map(function(hr){ var he = ev(hr.eventId); return he ? '<div class="panel acc-b holdban" role="status"><div><p class="eyebrow acc" style="margin:0 0 4px">Ticket held for you</p><b>' + esc(he.title) + '</b><span class="small muted"> · ' + money(hr.price) + '</span></div><span class="row" style="gap:12px"><span class="tm2">' + holdSpan(hr) + '</span><button class="btn sm" data-act="buyresale" data-id="' + hr.id + '">Pay now</button></span></div>' : ''; }).join('') +
       (S.onb ? '' : '<div class="panel democard demo-cta" style="margin-bottom:18px"><div><p class="eyebrow acc" style="margin:0 0 4px">New here?</p><span class="small muted">See the whole app in 2 minutes, step by step.</span></div><button class="btn sm" data-act="demostart">Start demo</button></div>') +
-      '<div class="stories" aria-label="Stories">' + hosts.slice(0, 10).map(function(e){ return '<button class="story' + (isBoosted(e) ? ' boost' : '') + '" data-act="story" data-id="' + e.id + '"><span class="ring"><span style="background:' + colFor(e.host) + '">' + initials(e.host) + '</span></span><small>' + esc(e.host) + '</small></button>'; }).join('') + '</div>' +
+      '<div class="stories" aria-label="Stories">' + hosts.slice(0, 10).map(function(e){ return '<button class="story' + (isBoosted(e) ? ' boost' : '') + '" data-act="story" data-id="' + e.id + '"><span class="ring"><span style="background:' + hostBg(e.host) + '">' + hostIn(e.host) + '</span></span><small>' + esc(e.host) + '</small></button>'; }).join('') + '</div>' +
       '<div class="feedlist">' + items.join('') + '</div>' +
     '</div>' +
     '<aside class="stack" style="align-content:start">' +
@@ -1174,24 +1226,26 @@ function discoverView(){
   '</div></div>';
 }
 function postHTML(e, aff, spon){
-  var liked = S.me.liked.indexOf(e.id) > -1, saved = S.me.saved.indexOf(e.id) > -1, fr = friendsGoing(e);
-  return '<article class="post fade">' +
-    '<header class="post-h"><span class="av" style="background:' + colFor(e.host) + '">' + initials(e.host) + '</span><div><b>' + esc(e.host) + '</b><span>' + esc(e.area) + ' · ' + mins(e) + ' min from campus</span></div>' + (spon ? '<span class="pill spon">Sponsored</span>' : '') + '</header>' +
+  var liked = S.me.liked.indexOf(e.id) > -1, saved = S.me.saved.indexOf(e.id) > -1, fr = friendsGoing(e), so = isSoldOut(e);
+  return '<article class="post tile fade">' +
     '<a class="post-media" href="#event-' + e.id + '" aria-label="' + esc(e.title) + '">' + poster(e, 'sq') + '</a>' +
     '<div class="post-b">' +
-      '<div class="acts"><button class="plain' + (liked ? ' on' : '') + '" data-act="like" data-id="' + e.id + '" aria-pressed="' + liked + '" aria-label="Like">' + ic('heart') + '<span>' + k(e.likes) + '</span></button>' +
-      '<button class="plain' + (saved ? ' saved' : '') + '" data-act="save" data-id="' + e.id + '" aria-pressed="' + saved + '" aria-label="Save">' + ic('save') + '</button>' +
-      '<button class="plain" data-act="share" data-id="' + e.id + '" aria-label="Share">' + ic('share') + '</button><span class="grow"></span>' +
-      (fr.length ? '<span class="row small muted" style="gap:6px">' + avsHTML(fr.map(function(f){ return f.name; })) + plural(fr.length, 'friend') + '</span>' : '') + '</div>' +
-      '<h3>' + esc(e.title) + '</h3><div class="small muted">' + esc(fmtDate(e.date)) + ' · ' + esc(fmtTime(e.date)) + ' · ' + esc(e.venue) + '</div>' +
-      (spon ? '' : '<div class="why">' + ic('spark', ' style="width:14px;height:14px"') + esc(recReason(e, aff)) + '</div>') +
-      '<div class="post-f"><span class="price">' + (isSoldOut(e) ? 'Sold out<small>' + openResale(e.id).length + ' on verified resale</small>' : 'From ' + money(fromPrice(e)) + '<small>+ ' + money(FEE) + ' fee · ' + left(e) + ' left</small>') + '</span>' +
-      '<a class="btn sm" href="#event-' + e.id + '">' + (isSoldOut(e) ? 'See resale' : 'Get tickets') + '</a></div>' +
+      '<div class="tl-meta"><span>' + esc(fmtDate(e.date)) + ' · ' + esc(fmtTime(e.date)) + '</span>' + (spon ? '<span class="pill spon">Sponsored</span>' : '') + '</div>' +
+      '<h3><a href="#event-' + e.id + '">' + esc(e.title) + '</a></h3>' +
+      '<div class="tl-where">' + esc(e.venue) + ', ' + esc(e.area) + ' · ' + esc(e.host) + '</div>' +
+      (fr.length ? '<div class="tl-fr">' + avsHTML(fr.map(function(f){ return f.name; })) + plural(fr.length, 'friend') + ' going</div>' : (spon ? '' : '<div class="tl-fr">' + esc(recReason(e, aff)) + '</div>')) +
+      '<div class="post-f"><span class="price">' + (so ? 'Sold out<small>' + openResale(e.id).length + ' on resale</small>' : money(fromPrice(e)) + '<small>+ ' + money(FEE) + ' fee · ' + left(e) + ' left</small>') + '</span>' +
+        '<span class="acts">' +
+          '<button class="plain' + (liked ? ' on' : '') + '" data-act="like" data-id="' + e.id + '" aria-pressed="' + liked + '" aria-label="Like, ' + k(e.likes) + '">' + ic('heart') + '</button>' +
+          '<button class="plain' + (saved ? ' saved' : '') + '" data-act="save" data-id="' + e.id + '" aria-pressed="' + saved + '" aria-label="Save">' + ic('save') + '</button>' +
+          '<button class="plain" data-act="share" data-id="' + e.id + '" aria-label="Share">' + ic('share') + '</button>' +
+          '<a class="btn sm" href="#event-' + e.id + '">' + (so ? 'Resale' : 'Buy') + '</a>' +
+        '</span></div>' +
     '</div></article>';
 }
 function adHTML(a){
-  return '<article class="post fade"><header class="post-h"><span class="av" style="background:' + colFor(a.venue) + '">' + initials(a.venue) + '</span><div><b>' + esc(a.venue) + '</b><span>' + esc(a.area) + '</span></div><span class="pill">Ad</span></header>' +
-    '<div class="ad-media" style="--c1:' + a.c1 + ';--c2:' + a.c2 + '"><b>' + esc(a.headline) + '</b><span>' + esc(a.body) + '</span></div>' +
+  return '<article class="post tile ad fade"><header class="post-h"><span class="av" style="background:' + hostBg(a.venue) + '">' + hostIn(a.venue) + '</span><div><b>' + esc(a.venue) + '</b><span>' + esc(a.area) + '</span></div><span class="pill">Ad</span></header>' +
+    '<div class="ad-media' + (photoOf(a) ? ' ph' : '') + '" style="--c1:' + a.c1 + ';--c2:' + a.c2 + (photoOf(a) ? ';--img:url(' + photoOf(a) + ')' : '') + '"><b>' + esc(a.headline) + '</b><span>' + esc(a.body) + '</span></div>' +
     '<div class="post-b"><div class="post-f" style="margin-top:0;border-top:0;padding-top:4px"><span class="small muted">Venue offer for Onsite students</span><button class="btn sm ghost" data-act="adclick" data-id="' + a.id + '">' + esc(a.cta) + '</button></div></div></article>';
 }
 
@@ -1235,7 +1289,7 @@ function xsplitHTML(list, spon){
 function xpaneHTML(e){
   var fr = friendsGoing(e), ci = curIdx(e), t = ci > -1 ? e.tiers[ci] : null, saved = S.me.saved.indexOf(e.id) > -1, so = isSoldOut(e);
   return '<p class="eyebrow" style="margin:0 0 10px">Preview · tap again to open</p>' + poster(e, 'xp') +
-    '<div class="row" style="gap:8px;margin:14px 0 6px"><span class="av" style="background:' + colFor(e.host) + ';width:28px;height:28px;font-size:11px">' + initials(e.host) + '</span><span class="small">' + esc(e.host) + '</span>' + (isBoosted(e) ? '<span class="pill spon">Sponsored</span>' : '') + '</div>' +
+    '<div class="row" style="gap:8px;margin:14px 0 6px"><span class="av" style="background:' + hostBg(e.host) + ';width:28px;height:28px;font-size:11px">' + hostIn(e.host) + '</span><span class="small">' + esc(e.host) + '</span>' + (isBoosted(e) ? '<span class="pill spon">Sponsored</span>' : '') + '</div>' +
     '<h2 class="h2">' + esc(e.title) + '</h2>' +
     '<p class="small muted" style="margin:8px 0 0">' + esc(fmtDate(e.date)) + ' · doors ' + esc(fmtTime(e.date)) + ' · ' + esc(e.venue) + ', ' + esc(e.area) + ' · ' + mins(e) + ' min from campus</p>' +
     '<p class="small" style="margin:12px 0 0">' + esc(e.desc) + '</p>' +
@@ -1273,7 +1327,7 @@ function eventView(id){
   return '<div class="shell page"><a class="back" href="#explore">&larr; Explore</a>' + (e.cancelled ? '<div class="cxban" role="status"><span><b>Cancelled by the organiser.</b> <span class="small muted">' + (cxMine.length ? 'Your refund: ' + money(sum(cxMine, function(t){ return t.refund || t.price; })) + ', automatically.' : 'Ticket holders are refunded automatically.') + '</span></span><a class="btn ghost sm" href="#explore">Find another night</a></div>' : '') + '<div class="cols ev">' +
     '<div><div class="sticky">' + poster(e, 'lg') + '<div class="acts" style="margin-top:12px"><button class="plain' + (liked ? ' on' : '') + '" data-act="like" data-id="' + e.id + '">' + ic('heart') + k(e.likes) + '</button><button class="plain' + (saved ? ' saved' : '') + '" data-act="save" data-id="' + e.id + '">' + ic('save') + (saved ? 'Saved' : 'Save') + '</button><button class="plain" data-act="share" data-id="' + e.id + '">' + ic('share') + 'Share</button></div></div></div>' +
     '<div>' +
-      '<div class="row" style="gap:8px;margin-bottom:10px"><span class="av" style="background:' + colFor(e.host) + ';width:30px;height:30px">' + initials(e.host) + '</span><span class="small">' + esc(e.host) + '</span>' + (isBoosted(e) ? '<span class="pill spon">Sponsored</span>' : '') + '</div>' +
+      '<div class="row" style="gap:8px;margin-bottom:10px"><span class="av" style="background:' + hostBg(e.host) + ';width:30px;height:30px">' + hostIn(e.host) + '</span><span class="small">' + esc(e.host) + '</span>' + (isBoosted(e) ? '<span class="pill spon">Sponsored</span>' : '') + '</div>' +
       '<h1 class="h1" style="font-size:clamp(40px,5.5vw,68px)">' + esc(e.title) + '</h1>' +
       '<div class="facts"><div><small>Date</small>' + esc(fmtDate(e.date)) + '</div><div><small>Doors</small>' + esc(fmtTime(e.date)) + '</div><div><small>Venue</small>' + esc(e.venue) + '</div><div><small>From campus</small>' + mins(e) + ' min · ' + esc(e.area) + '</div></div>' +
       goingHTML(e, fr) +
@@ -1956,7 +2010,7 @@ function closeModal(silent){ if (!$('#modal').classList.contains('open')) return
 function mHead(t){ return '<div class="dlg-head"><div class="h3">' + esc(t) + '</div><button class="iconbtn" data-act="close" aria-label="Close">' + ic('close') + '</button></div>'; }
 function storyHTML(){
   var e = storyList[storyIdx];
-  return '<div class="sbar">' + storyList.map(function(_, i){ return '<i class="' + (i <= storyIdx ? 'on' : '') + '"></i>'; }).join('') + '</div><div class="between" style="margin-bottom:10px"><span class="row" style="gap:8px"><span class="av" style="background:' + colFor(e.host) + ';width:30px;height:30px">' + initials(e.host) + '</span><b class="small">' + esc(e.host) + '</b>' + (isBoosted(e) ? '<span class="pill spon">Sponsored</span>' : '') + '</span><button class="iconbtn" data-act="close" aria-label="Close">' + ic('close') + '</button></div>' +
+  return '<div class="sbar">' + storyList.map(function(_, i){ return '<i class="' + (i <= storyIdx ? 'on' : '') + '"></i>'; }).join('') + '</div><div class="between" style="margin-bottom:10px"><span class="row" style="gap:8px"><span class="av" style="background:' + hostBg(e.host) + ';width:30px;height:30px">' + hostIn(e.host) + '</span><b class="small">' + esc(e.host) + '</b>' + (isBoosted(e) ? '<span class="pill spon">Sponsored</span>' : '') + '</span><button class="iconbtn" data-act="close" aria-label="Close">' + ic('close') + '</button></div>' +
     poster(e, 'lg') + '<div class="between" style="margin-top:12px"><button class="btn ghost sm" data-act="storynav" data-d="-1"' + (storyIdx === 0 ? ' disabled' : '') + '>Back</button><a class="btn sm" href="#event-' + e.id + '">' + (isSoldOut(e) ? 'See resale' : 'Get tickets · ' + money(fromPrice(e))) + '</a><button class="btn ghost sm" data-act="storynav" data-d="1"' + (storyIdx >= storyList.length - 1 ? ' disabled' : '') + '>Next</button></div>';
 }
 function qPosHTML(w){
